@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educayuda IA</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --secondary: #2ecc71;
+            --dark: #2c3e50;
+            --light: #f4f7f6;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background: var(--light);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        h1 { color: var(--dark); margin-bottom: 10px; }
+        .nav-tabs { display: flex; justify-content: center; margin-bottom: 20px; gap: 10px; }
+        
+        /* Botones de Modo */
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .edu-btn { background: var(--primary); color: white; }
+        .home-btn { background: var(--secondary); color: white; }
+        
+        /* Área de contenido */
+        #pantalla {
+            min-height: 300px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            background: #fafafa;
+        }
+        .clase-btn {
+            background: #eee;
+            border: none;
+            padding: 8px 12px;
+            margin: 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        input {
+            padding: 12px;
+            width: 85%;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            margin: 10px 0;
+        }
+        .btn-accion {
+            background: var(--dark);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .msg-ia {
+            text-align: left;
+            background: #e8f0fe;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📚 Educayuda IA</h1>
+    
+    <div class="nav-tabs">
+        <button class="tab-btn edu-btn" onclick="mostrarModo('educativo')">🎓 Educativo</button>
+        <button class="tab-btn home-btn" onclick="mostrarModo('hogar')">🏠 Ayuda Casa</button>
+    </div>
+
+    <div id="pantalla">
+        <p>¡Hola! Selecciona un modo para comenzar.</p>
+    </div>
+</div>
+
+<script>
+function mostrarModo(tipo) {
+    let pantalla = document.getElementById("pantalla");
+    
+    if(tipo === 'educativo') {
+        pantalla.innerHTML = `
+            <h3>Modo Educativo</h3>
+            <p>¿Qué clase quieres repasar?</p>
+            <button class="clase-btn" onclick="verClase('Física')">⚛️ Física</button>
+            <button class="clase-btn" onclick="verClase('Historia')">📜 Historia</button>
+            <button class="clase-btn" onclick="verClase('Geografía')">🌍 Geografía</button>
+            <hr>
+            <input id="preguntaIA" placeholder="Escribe un ejercicio o duda...">
+            <button class="btn-accion" onclick="iaEscolar()">Preguntar a IA</button>
+            <div id="respuestaIA"></div>
+        `;
+    } else if(tipo === 'hogar') {
+        pantalla.innerHTML = `
+            <h3>Ayuda en Casa</h3>
+            <p>Organiza tus tareas y tu tiempo.</p>
+            <div style="text-align:left;">
+                <input type="checkbox"> Ordenar mi cuarto<br>
+                <input type="checkbox"> Preparar mochila<br>
+                <input type="checkbox"> Revisar agenda escolar<br>
+            </div>
+            <br>
+            <input id="notaHogar" placeholder="Añadir recordatorio...">
+            <button class="btn-accion" onclick="alert('Recordatorio guardado')">Guardar</button>
+        `;
+    }
+}
+
+function verClase(materia) {
+    let res = "";
+    if(materia === 'Física') res = "<b>Física:</b> La 2da Ley de Newton dice que $F = m \cdot a$ (Fuerza es igual a masa por aceleración).";
+    if(materia === 'Historia') res = "<b>Historia:</b> Rubén Darío es el máximo representante del modernismo literario.";
+    if(materia === 'Geografía') res = "<b>Geografía:</b> Nicaragua es conocida como la tierra de lagos y volcanes.";
+    
+    document.getElementById("respuestaIA").innerHTML = `<div class="msg-ia">${res}</div>`;
+}
+
+function iaEscolar() {
+    let pregunta = document.getElementById("preguntaIA").value.toLowerCase();
+    let r = document.getElementById("respuestaIA");
+    let explicacion = "Lo siento, no tengo esa lección cargada. Intenta con 'fuerza', 'volcanes' o 'historia'.";
+
+    // Simulación de "cerebro" de la IA
+    if(pregunta.includes("fuerza") || pregunta.includes("newton")) {
+        explicacion = "<b>Explicación IA:</b> Para hallar la fuerza, multiplica la masa por la aceleración. <br>Ejemplo: Si un objeto pesa 10kg y acelera a 2m/s², la fuerza es 20 Newtons.";
+    } else if(pregunta.includes("volcan") || pregunta.includes("volcanes")) {
+        explicacion = "<b>Explicación IA:</b> Nicaragua tiene una cadena volcánica impresionante. Algunos famosos son el Momotombo y el Masaya.";
+    } else if(pregunta.includes("historia")) {
+        explicacion = "<b>Explicación IA:</b> La historia nos ayuda a entender el presente estudiando el pasado. ¿Quieres saber sobre alguna civilización antigua?";
+    }
+
+    r.innerHTML = `<div class="msg-ia">${explicacion}</div>`;
+}
+</script>
+
+</body>
+</html>
+ 
